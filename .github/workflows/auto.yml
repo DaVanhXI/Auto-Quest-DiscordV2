@@ -26,7 +26,12 @@ jobs:
                   else
                     npm install
                   fi
-
+            - name: Check environment
+              env:
+                TOKEN: ${{ secrets.TOKEN }}
+                WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+              run: | 
+                node -e "console.log('TOKEN loaded:', !!process.env.TOKEN); console.log('WEBHOOK loaded:', !!process.env.WEBHOOK_URL)"  
             - name: Run the bot
               env:
                   TOKEN: ${{ secrets.TOKEN }}
